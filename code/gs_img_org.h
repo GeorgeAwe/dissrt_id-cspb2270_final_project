@@ -43,6 +43,9 @@ private:
     // vector of possible targets (the local maximums)
     std::vector<quadrant*> targets;
 
+    // vector of combined nodes (inaccessible via the tree)
+    std::vector<quadrant*> merged_nodes;
+
     // defines a quadrant using the supplied image and dimensions
     quadrant* build_quad(
         int left,
@@ -73,6 +76,8 @@ private:
     // filters through the initial targets and combines those that touch
     void refine_targ_list();
 
+    void recursive_delete(quadrant* quad);
+
 public:
     Image(
         cv::Mat img,
@@ -80,6 +85,14 @@ public:
         double largest_range, 
         double dim_max
     );
+
+    ~Image() {
+        recursive_delete(root);
+
+        for(long unsigned int i = 0; i < merged_nodes.size(); ++i) {
+            delete merged_nodes[i];
+        }
+    }
 
     // function to print locations of all potential targets to the terminal
     void print_target_coords();

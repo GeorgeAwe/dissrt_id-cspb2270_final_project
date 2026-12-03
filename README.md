@@ -4,6 +4,10 @@ An initial attempt at performing target identification and center point locating
 
 Also my final project for University of Colorado's CSPB 2270 Data Structures course.
 
+## Disclosure
+
+Generative AI was utilized to help develop simulated_targets.png along with assistance in understanding OpenCV usage and adapting the CMakeLists.txt file.  All items involving planning and developing the quad tree data structure and method surrounding its usage are entirely my own creation.
+
 ## Installation
 
 This tool was built within University of Colorado's online programming environment.  The CMakeList.txt file provided within the repository is a copy of other similar files provided within the homeworks.  While the repo should function within another instance of CU's CSEL and simply running CMake in the proper directory, further steps will likely need to be taken to allow the program to function in other locations.
@@ -17,7 +21,7 @@ While other versions of the two items above are likely compatible, this is what 
 
 ## Usage
 
-For a demonstration of the program, simply complie the code and run `build/run_app` which executes main.cpp.  This provides the analysis of targets within the four images also stores within `build/`.  To run analysis on a different image, place the desired image within the `build/` folder and run `image_analysis(img_name)` within `main.cpp`'s `main()` function with the string `img_name` as the name of the file.  For example...
+For a demonstration of the program, complie the code and run `build/run_app` from the repo's base directory which executes main.cpp.  This provides the analysis of targets within the four images also stores within the repo.  To run analysis on a different image, place the desired image within the appropriate directory and run `image_analysis(img_name)` within `main.cpp`'s `main()` function with the string `img_name` as the name of the file.  Ensure the directory you run the program from contains the image you want to analyze.  For example...
 
 ```c++
 

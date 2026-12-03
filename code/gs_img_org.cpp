@@ -110,6 +110,11 @@ bool Image::is_neighbor(quadrant* q1, quadrant* q2) {
 void Image::compare_targ_nodes(std::queue<quadrant*>& comp) {
     // check if targets only has a single item, if so add it to the
     // completed queue and clear the targets vector
+    if(targets.empty()) {
+        cerr << "No possible targets were identifies" << endl;
+        return;
+    }
+    
     if(targets.size() == 1) {
         comp.push(targets[0]);
         targets.pop_back();
@@ -138,7 +143,11 @@ void Image::compare_targ_nodes(std::queue<quadrant*>& comp) {
             // add the merged quadrant back to the vector to check for more neighbors
             targets.push_back(temp);
 
+            // add merged nodes to a vector for access later for deletion
+            merged_nodes.push_back(temp);
+
             compare_targ_nodes(comp);
+
             return;
         }
     }
@@ -161,11 +170,31 @@ void Image::refine_targ_list() {
     }
 }
 
+void Image::recursive_delete(quadrant* quad) {
+    if(quad->upper_left != NULL) {
+        recursive_delete(quad->upper_left);
+    }
+
+    if(quad->upper_right != NULL) {
+        recursive_delete(quad->upper_right);
+    }
+
+    if(quad->lower_left != NULL) {
+        recursive_delete(quad->lower_left);
+    }
+
+    if(quad->lower_right != NULL) {
+        recursive_delete(quad->lower_right);
+    }
+
+    delete quad;
+}
+
 Image::Image(
     cv::Mat img, 
-    int smallest_quad=8, 
-    double largest_range=5, 
-    double dim_max=150
+    int smallest_quad, 
+    double largest_range, 
+    double dim_max
 ) {
     // define smallest possible node dimension (width or height)
     min_quad_size = smallest_quad;
