@@ -193,7 +193,7 @@ Image::Image(
 }
 
 void Image::print_target_coords() {
-    cout << "No." << "\t" << "X" << "\t" << "Y" << "Max" << endl;
+    cout << "No." << "\t" << "X" << "\t" << "Y" << "\t" << "Max" << endl;
     for(long unsigned int i = 0; i < targets.size(); ++i) {
         cout << i + 1 << "\t";
         cout << (targets[i]->x_max + targets[i]->x_min) / 2.0 << "\t";
