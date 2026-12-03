@@ -1,12 +1,19 @@
 #include <opencv2/opencv.hpp>
+#include "../code/gs_img_org.h"
 #include <iostream>
+#include <string>
 
 int main() {
-    cv::Mat t = cv::Mat::zeros(8, 8, CV_8UC1);
-    t.at<uchar>(2, 5) = 255;                 // row 2, col 5
-    cv::imwrite("smoke.png", t);
+    std::string img_path = "internet_pic.png";
 
-    cv::Mat back = cv::imread("smoke.png", cv::IMREAD_GRAYSCALE);
-    std::cout << "OpenCV " << CV_VERSION << ", " << back.cols << "x" << back.rows
-              << ", pixel(2,5) = " << int(back.at<uchar>(2, 5)) << "\n";
+    // Import image data
+    cv::Mat img = cv::imread(img_path, cv::IMREAD_GRAYSCALE);
+
+    if (img.empty()) { std::cerr << "Could not read " << img_path << "\n"; return 1; }
+
+    // Create tree
+    Image img_analyzed(img, 1, 5, 150);
+
+    // print results
+    img_analyzed.print_target_coords();
 }
