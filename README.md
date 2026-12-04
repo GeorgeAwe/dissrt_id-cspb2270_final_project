@@ -4,6 +4,12 @@ An initial attempt at performing target identification and center point locating
 
 Also my final project for University of Colorado's CSPB 2270 Data Structures course.
 
+## Video Review
+
+To see a (very long, feel free to watch on double speed) video detailing the larger ideas of how this program works, feel free to check out the video link below!
+
+https://youtu.be/VaYcnd6Jflw
+
 ## Disclosure
 
 Generative AI was utilized to help develop simulated_targets.png along with assistance in understanding OpenCV usage and adapting the CMakeLists.txt file.  All items involving planning and developing the quad tree data structure and method surrounding its usage are entirely my own creation.
